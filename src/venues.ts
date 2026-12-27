@@ -18,6 +18,16 @@ export const intervals = {
 } as const;
 export type Interval = keyof typeof intervals;
 
+export function parseMarket(
+  asset: string = "BTC",
+  interval: string = "1h",
+): { asset: Asset; interval: Interval } {
+  if (asset !== "BTC" && asset !== "ETH") throw new RangeError("Expected asset BTC or ETH");
+  if (interval !== "5m" && interval !== "15m" && interval !== "1h")
+    throw new RangeError("Expected interval 5m, 15m or 1h");
+  return { asset, interval };
+}
+
 const network = { timeout: 15_000 };
 const limit = 100;
 
